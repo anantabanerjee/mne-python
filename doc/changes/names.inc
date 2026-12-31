@@ -24,6 +24,7 @@
 .. _Aman Srivastava: https://github.com/aman-coder03
 .. _Amirali Moradniaei: https://github.com/AtomicGlance
 .. _Ana Radanovic: https://github.com/anaradanovic
+.. _Ananta Banerjee: https://github.com/anantabanerjee
 .. _Andrea Brovelli: https://brovelli.github.io/
 .. _Andreas Højlund: https://github.com/ahoejlund
 .. _Andres Rodriguez: https://github.com/infinitejest/

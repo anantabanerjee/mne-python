@@ -3081,7 +3081,8 @@ def plot_compare_evokeds(
         values. Defaults to ``None``.
     legend : bool | int | str
         Whether to show a legend for the colors/linestyles of the conditions
-        plotted. If :class:`int` or :class:`str`, indicates position of the
+        plotted, including the colorbar when ``cmap`` is set.
+        If :class:`int` or :class:`str`, indicates position of the
         legend (see :func:`mpl_toolkits.axes_grid1.inset_locator.inset_axes`).
         If ``True``, equivalent to ``'upper left'``. Defaults to ``True``.
     split_legend : bool | None
@@ -3639,8 +3640,8 @@ def plot_compare_evokeds(
         _draw_legend_pce(
             legend, split_legend, _styles, _linestyles, _colors, _cmap, do_topo, ax
         )
-    if cmap is not None:
-        _draw_colorbar_pce(ax, _colors, _cmap, colorbar_title, colorbar_ticks)
+        if cmap is not None:
+            _draw_colorbar_pce(ax, _colors, _cmap, colorbar_title, colorbar_ticks)
     # finish
     if topo_disp_title:
         ax.figure.suptitle(topo_title)

@@ -475,6 +475,21 @@ def test_plot_compare_evokeds_title(evoked, picks, vlines, combine, title):
     assert fig[0].axes[0].get_title().endswith(title)
 
 
+@pytest.mark.parametrize("legend", [True, False])
+def test_plot_compare_evokeds_colorbar(legend):
+    """The colorbar acts as the legend when a colormap is used."""
+    info = mne.create_info(["Cz"], sfreq=100, ch_types="eeg")
+    evoked = mne.EvokedArray(np.arange(10)[None, :] * 1e-6, info)
+    fig = plot_compare_evokeds(
+        {"a": evoked, "b": evoked},
+        cmap="viridis",
+        legend=legend,
+        show_sensors=False,
+        show=False,
+    )[0]
+    assert len(fig.axes) == (2 if legend else 1)
+
+
 @pytest.mark.slowtest  # slow on Azure
 def test_plot_compare_evokeds(evoked):
     """Test plot_compare_evokeds."""
